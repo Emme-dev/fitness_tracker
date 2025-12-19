@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitTrack — Fitness Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="FitTrack home">
+      <span class="brand-mark"><span></span></span>
+      <span>FitTrack</span>
+    </a>
+
+    <nav class="nav" aria-label="Primary navigation">
+      <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
+      <button class="nav-item" data-view="workouts"><span class="nav-icon">◷</span><span>Workouts</span></button>
+      <button class="nav-item" data-view="progress"><span class="nav-icon">↗</span><span>Progress</span></button>
+      <button class="nav-item" data-view="nutrition"><span class="nav-icon">♧</span><span>Nutrition</span></button>
+      <button class="nav-item" data-view="goals"><span class="nav-icon">◎</span><span>Goals</span></button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button class="nav-item"><span class="nav-icon">⚙</span><span>Settings</span></button>
+      <button class="profile">
+        <div class="avatar">JS</div>
+        <div class="profile-copy"><strong>Jamie Smith</strong><span>Free plan</span></div>
+        <span class="dots">•••</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" id="todayLabel">Monday, 22 December</p>
+        <h1 id="pageTitle">Good morning, Jamie <span>👋</span></h1>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button" id="notificationButton" aria-label="Notifications">
+          <span>♧</span><i></i>
+        </button>
+        <button class="primary-button" id="logWorkoutButton"><span>＋</span> Log workout</button>
+      </div>
+    </header>
+
+    <section class="dashboard-view view active" data-view-panel="dashboard">
+      <div class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-icon orange">⌁</div>
+          <div><p>Calories burned</p><div class="stat-value"><strong id="caloriesValue">640</strong><span> kcal</span></div></div>
+          <div class="stat-trend up">↗ 12%</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon blue">◷</div>
+          <div><p>Active minutes</p><div class="stat-value"><strong id="minutesValue">75</strong><span> min</span></div></div>
+          <div class="stat-trend up">↗ 8%</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon purple">◉</div>
+          <div><p>Distance</p><div class="stat-value"><strong id="distanceValue">5.2</strong><span> km</span></div></div>
+          <div class="stat-trend up">↗ 5%</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon green">♡</div>
+          <div><p>Heart rate</p><div class="stat-value"><strong>72</strong><span> bpm</span></div></div>
+          <div class="stat-trend neutral">Normal</div>
+        </article>
+      </div>
+
+      <div class="content-grid">
+        <article class="panel activity-panel">
+          <div class="panel-header">
+            <div><p class="panel-kicker">Overview</p><h2>Activity</h2></div>
+            <select id="activityRange" aria-label="Activity range"><option>This week</option><option>Last week</option><option>This month</option></select>
+          </div>
+          <div class="chart-summary"><strong>5h 42m</strong><span><b>+18%</b> vs last week</span></div>
+          <div class="bar-chart" aria-label="Weekly activity chart">
+            <div class="y-axis"><span>3h</span><span>2h</span><span>1h</span><span>0</span></div>
+            <div class="chart-area">
+              <div class="grid-lines"><i></i><i></i><i></i><i></i></div>
+              <div class="bars" id="activityBars">
+                <div class="bar-group"><div class="bar-stack"><i class="bar purple-bar" style="height:48%"></i><i class="bar orange-bar" style="height:24%"></i></div><span>Mon</span></div>
+                <div class="bar-group"><div class="bar-stack"><i class="bar purple-bar" style="height:66%"></i><i class="bar orange-bar" style="height:17%"></i></div><span>Tue</span></div>
+                <div class="bar-group"><div class="bar-stack"><i class="bar purple-bar" style="height:39%"></i><i class="bar orange-bar" style="height:31%"></i></div><span>Wed</span></div>
+                <div class="bar-group"><div class="bar-stack"><i class="bar purple-bar" style="height:75%"></i><i class="bar orange-bar" style="height:20%"></i></div><span>Thu</span></div>
+                <div class="bar-group"><div class="bar-stack"><i class="bar purple-bar" style="height:58%"></i><i class="bar orange-bar" style="height:27%"></i></div><span>Fri</span></div>
+                <div class="bar-group"><div class="bar-stack"><i class="bar purple-bar" style="height:82%"></i><i class="bar orange-bar" style="height:12%"></i></div><span>Sat</span></div>
+                <div class="bar-group"><div class="bar-stack"><i class="bar purple-bar" style="height:43%"></i><i class="bar orange-bar" style="height:20%"></i></div><span>Sun</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="chart-legend"><span><i class="legend-purple"></i>Workout</span><span><i class="legend-orange"></i>Walking</span></div>
+        </article>
+
+        <article class="panel goals-panel">
+          <div class="panel-header"><div><p class="panel-kicker">Daily</p><h2>Goals</h2></div><button class="text-button" id="manageGoals">Manage</button></div>
+          <div class="goal-list">
+            <div class="goal-item"><div class="goal-ring" style="--progress:88"><div><strong>8,840</strong><span>of 10,000</span></div></div><div class="goal-copy"><strong>Steps</strong><span>88% completed</span></div></div>
+            <div class="goal-item"><div class="goal-ring blue-ring" style="--progress:72"><div><strong>1.8L</strong><span>of 2.5L</span></div></div><div class="goal-copy"><strong>Water</strong><span>72% completed</span></div></div>
+            <div class="goal-item"><div class="goal-ring green-ring" style="--progress:64"><div><strong>640</strong><span>of 1,000</span></div></div><div class="goal-copy"><strong>Calories</strong><span>64% completed</span></div></div>
+          </div>
+        </article>
+
+        <article class="panel recent-panel">
+          <div class="panel-header"><div><p class="panel-kicker">Your training</p><h2>Recent workouts</h2></div><button class="text-button" id="viewAllWorkouts">View all</button></div>
+          <div class="workout-list" id="workoutList">
+            <div class="workout-row"><div class="workout-type purple-icon">♜</div><div class="workout-info"><strong>Morning run</strong><span>Running · 5.2 km</span></div><div class="workout-meta"><strong>32 min</strong><span>410 kcal</span></div><button class="more-button">•••</button></div>
+            <div class="workout-row"><div class="workout-type orange-icon">♢</div><div class="workout-info"><strong>Strength training</strong><span>Strength · Full body</span></div><div class="workout-meta"><strong>45 min</strong><span>230 kcal</span></div><button class="more-button">•••</button></div>
+            <div class="workout-row"><div class="workout-type blue-icon">≈</div><div class="workout-info"><strong>Swimming</strong><span>Cardio · 1.2 km</span></div><div class="workout-meta"><strong>28 min</strong><span>300 kcal</span></div><button class="more-button">•••</button></div>
+          </div>
+        </article>
+
+        <article class="panel schedule-panel">
+          <div class="panel-header"><div><p class="panel-kicker">December</p><h2>Today’s schedule</h2></div><button class="icon-button small" id="calendarButton" aria-label="Open calendar">▦</button></div>
+          <div class="schedule-list">
+            <div class="schedule-item"><time>07:30</time><div><strong>Morning cardio</strong><span>30 min · Medium intensity</span></div><span class="status complete">Done</span></div>
+            <div class="schedule-item"><time>12:30</time><div><strong>Lunch & stretch</strong><span>15 min · Recovery</span></div><span class="status upcoming">Next</span></div>
+            <div class="schedule-item"><time>18:00</time><div><strong>Upper body</strong><span>45 min · Strength</span></div><span class="status planned">Planned</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="view placeholder-view" data-view-panel="workouts"><article class="panel"><h2>All workouts</h2><p>Log and review your training sessions.</p></article></section>
+    <section class="view placeholder-view" data-view-panel="progress"><article class="panel"><h2>Progress</h2><p>Your performance trends are tracked here.</p></article></section>
+    <section class="view placeholder-view" data-view-panel="nutrition"><article class="panel"><h2>Nutrition</h2><p>Track meals and daily calorie intake.</p></article></section>
+    <section class="view placeholder-view" data-view-panel="goals"><article class="panel"><h2>Goals</h2><p>Set and manage your fitness targets.</p></article></section>
+  </main>
+
+  <dialog id="workoutDialog">
+    <form method="dialog" id="workoutForm">
+      <div class="dialog-header"><div><p class="panel-kicker">New session</p><h2>Log workout</h2></div><button class="dialog-close" value="cancel" aria-label="Close">×</button></div>
+      <label>Workout name<input name="name" required placeholder="e.g. Evening run" /></label>
+      <label>Type<select name="type"><option>Running</option><option>Strength</option><option>Cardio</option><option>Swimming</option><option>Yoga</option></select></label>
+      <div class="form-grid"><label>Duration (min)<input name="duration" type="number" min="1" required value="30" /></label><label>Calories (kcal)<input name="calories" type="number" min="1" required value="250" /></label></div>
+      <div class="dialog-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" id="saveWorkout" value="default">Save workout</button></div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
