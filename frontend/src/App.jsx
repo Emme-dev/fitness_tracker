@@ -50,7 +50,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    api.profile().then(setProfile).catch(() => setProfile({ name: 'Jamie Smith', plan: 'Free plan' }));
+    api.profile().then(setProfile).catch(() => setProfile({ name: 'Emmy Ade', plan: 'Free plan' }));
     const timer = setInterval(() => setNow(new Date()), 60_000);
     return () => clearInterval(timer);
   }, []);

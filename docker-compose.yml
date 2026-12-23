@@ -1,0 +1,13 @@
+services:
+  fittrack:
+    build: .
+    image: fittrack
+    container_name: fittrack
+    ports:
+      - "8000:8000"
+    volumes:
+      - fittrack-data:/data   # keeps your workouts between restarts
+    restart: unless-stopped
+
+volumes:
+  fittrack-data:

@@ -65,6 +65,20 @@ cd ../backend && python -m uvicorn main:app
 
 Then open http://127.0.0.1:8000.
 
+### Docker
+
+With Docker Desktop running:
+
+```bash
+docker compose up --build -d
+```
+
+Open http://localhost:8000. A single container builds the frontend and serves it from the API. Data is kept in the `fittrack-data` volume between restarts.
+
+- Stop: `docker compose down`
+- Stop and erase data: `docker compose down -v`
+- Logs: `docker compose logs -f`
+
 ## API overview
 
 | Method | Endpoint | Purpose |
